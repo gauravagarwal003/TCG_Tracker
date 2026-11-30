@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-11-28",
-  "previous_date": "2026-11-27",
-  "total_value": 17651.14,
+  "latest_date": "2026-11-29",
+  "previous_date": "2026-11-28",
+  "total_value": 17687.96,
   "cost_basis": 7863.93,
-  "gain_loss": 9787.21,
-  "return_pct": 124.46,
-  "day_value_change": 79.19,
+  "gain_loss": 9824.03,
+  "return_pct": 124.93,
+  "day_value_change": 36.82,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 79.19,
-  "day_gain_loss_pct": 0.45,
+  "day_gain_loss": 36.82,
+  "day_gain_loss_pct": 0.21,
   "holdings_count": 88,
   "sparkline_7d": [
-    17685.78,
     17673.7,
     17666.94,
     17618.09,
     17556.97,
     17571.95,
-    17651.14
+    17651.14,
+    17687.96
   ],
   "sparkline_30d": [
-    17663.2,
     17816.97,
     17806.6,
     17825.02,
@@ -49,19 +48,20 @@
     17618.09,
     17556.97,
     17571.95,
-    17651.14
+    17651.14,
+    17687.96
   ],
   "top_gainer": {
-    "name": "Destined Rivals Booster Bundle",
-    "change_pct": 4.65,
-    "latest_price": 58.12,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/625670_200w.jpg"
+    "name": "Pitch Black Booster Bundle",
+    "change_pct": 7.92,
+    "latest_price": 39.78,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692942_200w.jpg"
   },
   "top_weekly_gainer": {
-    "name": "Spiritforged - Booster Display",
-    "change_pct": 12.99,
-    "latest_price": 169.1,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/661934_200w.jpg"
+    "name": "Ascended Heroes Booster Bundle",
+    "change_pct": 21.35,
+    "latest_price": 74.64,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/668541_200w.jpg"
   },
-  "updated_at": "2026-11-29T01:49:31Z"
+  "updated_at": "2026-11-30T02:24:22Z"
 }
