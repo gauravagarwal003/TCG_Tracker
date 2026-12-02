@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-01",
-  "previous_date": "2026-11-30",
-  "total_value": 17687.96,
-  "cost_basis": 7863.93,
-  "gain_loss": 9824.03,
-  "return_pct": 124.93,
+  "latest_date": "2026-12-02",
+  "previous_date": "2026-12-01",
+  "total_value": 17824.88,
+  "cost_basis": 7875.27,
+  "gain_loss": 9949.61,
+  "return_pct": 126.34,
   "day_value_change": 0.0,
   "day_cost_basis_change": 0.0,
   "day_gain_loss": 0.0,
   "day_gain_loss_pct": 0.0,
-  "holdings_count": 88,
+  "holdings_count": 89,
   "sparkline_7d": [
-    17618.09,
     17556.97,
     17571.95,
     17651.14,
-    17687.96,
-    17687.96,
-    17687.96
+    17736.0,
+    17745.52,
+    17824.88,
+    17824.88
   ],
   "sparkline_30d": [
-    17825.02,
     17797.08,
     17739.17,
     17692.47,
@@ -47,16 +46,17 @@
     17556.97,
     17571.95,
     17651.14,
-    17687.96,
-    17687.96,
-    17687.96
+    17736.0,
+    17745.52,
+    17824.88,
+    17824.88
   ],
   "top_gainer": null,
   "top_weekly_gainer": {
-    "name": "Delta Reign Pokemon Center Elite Trainer Box Exclusive",
-    "change_pct": 10.53,
-    "latest_price": 146.01,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/712104_200w.jpg"
+    "name": "Ascended Heroes Booster Bundle",
+    "change_pct": 14.7,
+    "latest_price": 73.72,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/668541_200w.jpg"
   },
-  "updated_at": "2026-12-02T07:36:27Z"
+  "updated_at": "2026-12-02T16:33:45Z"
 }
