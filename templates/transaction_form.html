@@ -150,6 +150,7 @@
                                 <label class="form-label small text-muted mb-1">Category *</label>
                                 <select class="form-select form-select-sm" id="new_category_id">
                                     <option value="3" selected>Pokemon (3)</option>
+                                    <option value="85">Pokemon (Japanese) (85)</option>
                                     <option value="68">One Piece (68)</option>
                                     <option value="1">Magic: The Gathering (1)</option>
                                     <option value="71">Disney Lorcana (71)</option>
@@ -718,7 +719,7 @@ document.addEventListener('DOMContentLoaded', function() {
     /* ── TCGPlayer Catalog Auto-Fill Helper ── */
     function cleanNameFromSlug(slug) {
         if (!slug) return '';
-        let s = slug.replace(/^(pokemon|one-piece|magic|mtg|lorcana|yugioh)-/i, '');
+        let s = slug.replace(/^(pokemon-japanese|pokemon|one-piece|magic|mtg|lorcana|yugioh)-/i, '');
         s = s.replace(/^[a-z0-9]+-/i, '');
         let words = s.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1));
         let deduplicated = [];
@@ -761,7 +762,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (slug) {
-            if (/^one-piece/i.test(slug)) catId = 68;
+            if (/^pokemon-japanese/i.test(slug)) catId = 85;
+            else if (/^one-piece/i.test(slug)) catId = 68;
             else if (/^(magic|mtg)/i.test(slug)) catId = 1;
             else if (/^lorcana/i.test(slug)) catId = 71;
             else if (/^yugioh/i.test(slug)) catId = 2;
