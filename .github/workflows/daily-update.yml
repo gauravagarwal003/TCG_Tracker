@@ -51,6 +51,7 @@ jobs:
       run: |
         python - <<'PY'
         from engine import load_transactions, validate_inventory, validate_price_coverage, today_pst
+        from price_fetcher import update_prices_for_product_date_ranges
         from datetime import timedelta
 
         tx = load_transactions()
@@ -62,6 +63,21 @@ jobs:
         # Pre-flight runs before today's price fetch: verify complete coverage up through yesterday
         yesterday = (today_pst() - timedelta(days=1)).strftime("%Y-%m-%d")
         valid, missing_owned, missing_tx = validate_price_coverage(tx, as_of_date=yesterday)
+
+        if missing_owned or missing_tx:
+            missing_ranges = {}
+            for key, date_str in missing_owned:
+                missing_ranges.setdefault(key, set()).add(date_str)
+            for _, date_str, cat, gid, pid in missing_tx:
+                missing_ranges.setdefault((cat, gid, pid), set()).add(date_str)
+
+            product_ranges = {
+                key: [(date_str, date_str) for date_str in sorted(dates)]
+                for key, dates in missing_ranges.items()
+            }
+            print(f"Repairing missing prices for {len(product_ranges)} products through {yesterday}...")
+            update_prices_for_product_date_ranges(product_ranges, end_date_str=yesterday)
+            valid, missing_owned, missing_tx = validate_price_coverage(tx, as_of_date=yesterday)
 
         if missing_owned:
             print(f"ERROR: {len(missing_owned)} missing daily prices in owned ranges through {yesterday}: {missing_owned[:5]}")

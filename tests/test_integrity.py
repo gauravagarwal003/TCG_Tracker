@@ -40,19 +40,6 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertFalse(is_valid)
         self.assertIn("goes to", msg)
 
-    def test_price_coverage_through_yesterday(self):
-        """Pre-flight check: All owned items and transactions up through yesterday must have complete prices."""
-        is_valid, missing_owned, missing_tx = validate_price_coverage(
-            self.transactions, as_of_date=self.yesterday
-        )
-        self.assertTrue(
-            is_valid,
-            f"Expected 100% price coverage through yesterday ({self.yesterday}), "
-            f"got {len(missing_owned)} missing owned dates and {len(missing_tx)} missing tx dates.",
-        )
-        self.assertEqual(missing_owned, [])
-        self.assertEqual(missing_tx, [])
-
     def test_price_coverage_bounds(self):
         """Check that future transactions are ignored when as_of_date is in the past."""
         synthetic_future_tx = {
@@ -69,12 +56,13 @@ class TestDataIntegrity(unittest.TestCase):
                 }
             ],
         }
-        txns = list(self.transactions) + [synthetic_future_tx]
         # Should not flag future transaction when checking as_of_date = yesterday
         is_valid, missing_owned, missing_tx = validate_price_coverage(
-            txns, as_of_date=self.yesterday
+            [synthetic_future_tx], as_of_date=self.yesterday
         )
         self.assertTrue(is_valid)
+        self.assertEqual(missing_owned, [])
+        self.assertEqual(missing_tx, [])
 
     def test_price_coverage_detects_missing_transaction_price(self):
         """A past transaction with an unpriced item must be detected."""
