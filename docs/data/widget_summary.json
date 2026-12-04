@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-03",
-  "previous_date": "2026-12-02",
+  "latest_date": "2026-12-04",
+  "previous_date": "2026-12-03",
   "total_value": 17851.68,
   "cost_basis": 7875.27,
   "gain_loss": 9976.41,
   "return_pct": 126.68,
-  "day_value_change": 26.8,
+  "day_value_change": 0.0,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 26.8,
-  "day_gain_loss_pct": 0.15,
+  "day_gain_loss": 0.0,
+  "day_gain_loss_pct": 0.0,
   "holdings_count": 89,
   "sparkline_7d": [
-    17571.95,
     17651.14,
     17736.0,
     17745.52,
     17824.88,
     17824.88,
+    17851.68,
     17851.68
   ],
   "sparkline_30d": [
-    17739.17,
     17692.47,
     17642.41,
     17626.93,
@@ -49,19 +48,15 @@
     17745.52,
     17824.88,
     17824.88,
+    17851.68,
     17851.68
   ],
-  "top_gainer": {
-    "name": "Perfect Order Booster Box",
-    "change_pct": 3.81,
-    "latest_price": 174.22,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/672394_200w.jpg"
-  },
+  "top_gainer": null,
   "top_weekly_gainer": {
-    "name": "Ascended Heroes Booster Bundle",
-    "change_pct": 11.97,
-    "latest_price": 73.53,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/668541_200w.jpg"
+    "name": "Destined Rivals Booster Bundle",
+    "change_pct": 15.77,
+    "latest_price": 64.3,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/625670_200w.jpg"
   },
-  "updated_at": "2026-12-03T20:50:15Z"
+  "updated_at": "2026-12-04T10:29:58Z"
 }
