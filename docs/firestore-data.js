@@ -224,7 +224,27 @@ export async function ensureLegacyDataSeeded(user) {
     }
 }
 
+function getLocalTodayDateStr() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+function assertNoFutureTransactionDates(txn) {
+    if (!txn || typeof txn !== "object") return;
+    const todayStr = getLocalTodayDateStr();
+    if (txn.date_received && String(txn.date_received) > todayStr) {
+        throw new Error(`Date received (${txn.date_received}) cannot be in the future.`);
+    }
+    if (txn.date_purchased && String(txn.date_purchased) > todayStr) {
+        throw new Error(`Date purchased (${txn.date_purchased}) cannot be in the future.`);
+    }
+}
+
 export async function saveUserTransaction(uid, txnData) {
+    assertNoFutureTransactionDates(txnData);
     const activeDb = getDb();
     const effectiveUid = getEffectiveUid(uid);
     if (!activeDb) throw new Error("Firestore database not initialized");
@@ -244,6 +264,7 @@ export async function saveUserTransaction(uid, txnData) {
  * Add a new transaction
  */
 export async function addTransaction(uid, txn) {
+    assertNoFutureTransactionDates(txn);
     const activeDb = getDb();
     const effectiveUid = getEffectiveUid(uid);
     if (!activeDb) throw new Error("Firestore database not initialized");
@@ -268,6 +289,7 @@ export async function addTransaction(uid, txn) {
  * Update an existing transaction
  */
 export async function updateTransaction(uid, txnId, updates) {
+    assertNoFutureTransactionDates(updates);
     const activeDb = getDb();
     const effectiveUid = getEffectiveUid(uid);
     if (!activeDb) throw new Error("Firestore database not initialized");

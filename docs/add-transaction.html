@@ -419,6 +419,26 @@ document.addEventListener('DOMContentLoaded', function() {
         if (staticMappingsCache) initGroupCatalog(staticMappingsCache);
     }).catch(() => {});
 
+    const purchaseDateInput = document.getElementById('date_purchased');
+    const receivedDateInput = document.getElementById('date_received');
+
+    function getTodayLocalDateStr() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+    function applyMaxTransactionDates() {
+        const todayStr = getTodayLocalDateStr();
+        if (purchaseDateInput) purchaseDateInput.max = todayStr;
+        if (receivedDateInput) receivedDateInput.max = todayStr;
+        return todayStr;
+    }
+
+    applyMaxTransactionDates();
+
     /* ── Type toggle ── */
     typeSelect.addEventListener('change', toggleType);
     function toggleType() {
@@ -1099,6 +1119,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* ── Form Submission ── */
     document.getElementById('txnForm').addEventListener('submit', async function(e) {
+        const todayStr = applyMaxTransactionDates();
+        const datePurchasedVal = purchaseDateInput?.value || '';
+        const dateReceivedVal = receivedDateInput?.value || '';
+        if (dateReceivedVal && dateReceivedVal > todayStr) {
+            e.preventDefault();
+            alert(`Date Received (${dateReceivedVal}) cannot be in the future.`);
+            receivedDateInput?.focus();
+            return;
+        }
+        if (datePurchasedVal && datePurchasedVal > todayStr) {
+            e.preventDefault();
+            alert(`Date Purchased (${datePurchasedVal}) cannot be in the future.`);
+            purchaseDateInput?.focus();
+            return;
+        }
+
         const type = typeSelect.value;
         if (!type) { e.preventDefault(); alert('Select a transaction type'); return; }
 

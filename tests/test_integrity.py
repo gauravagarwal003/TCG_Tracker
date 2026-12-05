@@ -150,6 +150,78 @@ class TestDataIntegrity(unittest.TestCase):
         is_valid2, missing_owned2, missing_tx2 = validate_price_coverage(norm2, as_of_date="2026-01-05")
         self.assertTrue(is_valid2)
 
+    def test_no_future_transaction_dates_in_current_data(self):
+        """No stored transaction should have a future date_received or date_purchased."""
+        today_str = self.today.strftime("%Y-%m-%d")
+        for txn in self.transactions:
+            self.assertLessEqual(
+                txn.get("date_received", ""),
+                today_str,
+                f"Transaction {txn.get('id')} has future date_received {txn.get('date_received')}",
+            )
+            if txn.get("date_purchased"):
+                self.assertLessEqual(
+                    txn["date_purchased"],
+                    today_str,
+                    f"Transaction {txn.get('id')} has future date_purchased {txn['date_purchased']}",
+                )
+
+    def test_transaction_manager_rejects_future_dates(self):
+        """add_transaction and edit_transaction must reject future received or purchased dates."""
+        from transaction_manager import add_transaction, edit_transaction
+
+        future_str = (self.today + timedelta(days=1)).strftime("%Y-%m-%d")
+        today_str = self.today.strftime("%Y-%m-%d")
+        sample_item = {
+            "categoryId": 3,
+            "group_id": "23651",
+            "product_id": "565630",
+            "name": "Surging Sparks Elite Trainer Box",
+            "quantity": 1,
+        }
+
+        ok_rec, msg_rec, _ = add_transaction(
+            {
+                "type": "BUY",
+                "date_purchased": today_str,
+                "date_received": future_str,
+                "amount": 50.0,
+                "items": [sample_item],
+            },
+            fetch_prices=False,
+            rebuild_summary=False,
+        )
+        self.assertFalse(ok_rec)
+        self.assertIn("future", msg_rec.lower())
+
+        ok_pur, msg_pur, _ = add_transaction(
+            {
+                "type": "BUY",
+                "date_purchased": future_str,
+                "date_received": today_str,
+                "amount": 50.0,
+                "items": [sample_item],
+            },
+            fetch_prices=False,
+            rebuild_summary=False,
+        )
+        self.assertFalse(ok_pur)
+        self.assertIn("future", msg_pur.lower())
+
+        existing_id = self.transactions[0]["id"]
+        ok_edit, msg_edit, _ = edit_transaction(
+            existing_id,
+            {
+                "type": "BUY",
+                "date_purchased": future_str,
+                "date_received": today_str,
+                "amount": 50.0,
+                "items": [sample_item],
+            },
+        )
+        self.assertFalse(ok_edit)
+        self.assertIn("future", msg_edit.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,23 +1,23 @@
 {
   "latest_date": "2026-12-04",
   "previous_date": "2026-12-03",
-  "total_value": 17851.68,
-  "cost_basis": 7875.27,
-  "gain_loss": 9976.41,
-  "return_pct": 126.68,
+  "total_value": 17881.48,
+  "cost_basis": 7887.87,
+  "gain_loss": 9993.61,
+  "return_pct": 126.7,
   "day_value_change": 0.0,
   "day_cost_basis_change": 0.0,
   "day_gain_loss": 0.0,
   "day_gain_loss_pct": 0.0,
-  "holdings_count": 89,
+  "holdings_count": 90,
   "sparkline_7d": [
     17651.14,
-    17736.0,
-    17745.52,
-    17824.88,
-    17824.88,
-    17851.68,
-    17851.68
+    17772.8,
+    17780.02,
+    17856.48,
+    17855.38,
+    17881.48,
+    17881.48
   ],
   "sparkline_30d": [
     17692.47,
@@ -44,12 +44,12 @@
     17556.97,
     17571.95,
     17651.14,
-    17736.0,
-    17745.52,
-    17824.88,
-    17824.88,
-    17851.68,
-    17851.68
+    17772.8,
+    17780.02,
+    17856.48,
+    17855.38,
+    17881.48,
+    17881.48
   ],
   "top_gainer": null,
   "top_weekly_gainer": {
@@ -58,5 +58,5 @@
     "latest_price": 64.3,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/625670_200w.jpg"
   },
-  "updated_at": "2026-12-04T10:29:58Z"
+  "updated_at": "2026-12-04T19:51:59Z"
 }
