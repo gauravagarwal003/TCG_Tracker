@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-04",
-  "previous_date": "2026-12-03",
-  "total_value": 17881.48,
+  "latest_date": "2026-12-05",
+  "previous_date": "2026-12-04",
+  "total_value": 17854.26,
   "cost_basis": 7887.87,
-  "gain_loss": 9993.61,
-  "return_pct": 126.7,
-  "day_value_change": 0.0,
+  "gain_loss": 9966.39,
+  "return_pct": 126.35,
+  "day_value_change": -27.22,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 0.0,
-  "day_gain_loss_pct": 0.0,
+  "day_gain_loss": -27.22,
+  "day_gain_loss_pct": -0.15,
   "holdings_count": 90,
   "sparkline_7d": [
-    17651.14,
     17772.8,
     17780.02,
     17856.48,
     17855.38,
     17881.48,
-    17881.48
+    17881.48,
+    17854.26
   ],
   "sparkline_30d": [
-    17692.47,
     17642.41,
     17626.93,
     17658.8,
@@ -49,14 +48,20 @@
     17856.48,
     17855.38,
     17881.48,
-    17881.48
+    17881.48,
+    17854.26
   ],
-  "top_gainer": null,
-  "top_weekly_gainer": {
-    "name": "Destined Rivals Booster Bundle",
-    "change_pct": 15.77,
-    "latest_price": 64.3,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/625670_200w.jpg"
+  "top_gainer": {
+    "name": "Pitch Black Elite Trainer Box",
+    "change_pct": 4.98,
+    "latest_price": 75.48,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692947_200w.jpg"
   },
-  "updated_at": "2026-12-05T02:44:44Z"
+  "top_weekly_gainer": {
+    "name": "Pokemon Day 2026 Collection",
+    "change_pct": 10.82,
+    "latest_price": 39.02,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/668590_200w.jpg"
+  },
+  "updated_at": "2026-12-06T02:01:14Z"
 }
