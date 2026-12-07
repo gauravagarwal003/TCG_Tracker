@@ -2980,11 +2980,15 @@
     "total_value": 17881.48
   },
   "2026-12-04": {
-    "cost_basis": 7887.87,
-    "total_value": 17881.48
+    "cost_basis": 7930.77,
+    "total_value": 17956.48
   },
   "2026-12-05": {
-    "cost_basis": 7887.87,
-    "total_value": 17854.26
+    "cost_basis": 7930.77,
+    "total_value": 17925.36
+  },
+  "2026-12-06": {
+    "cost_basis": 7930.77,
+    "total_value": 17878.74
   }
 }
