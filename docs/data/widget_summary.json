@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-06",
-  "previous_date": "2026-12-05",
-  "total_value": 17878.74,
+  "latest_date": "2026-12-07",
+  "previous_date": "2026-12-06",
+  "total_value": 17839.5,
   "cost_basis": 7930.77,
-  "gain_loss": 9947.97,
-  "return_pct": 125.44,
-  "day_value_change": -46.62,
+  "gain_loss": 9908.73,
+  "return_pct": 124.94,
+  "day_value_change": -39.24,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": -46.62,
-  "day_gain_loss_pct": -0.26,
+  "day_gain_loss": -39.24,
+  "day_gain_loss_pct": -0.22,
   "holdings_count": 91,
   "sparkline_7d": [
-    17780.02,
     17856.48,
     17855.38,
     17881.48,
     17956.48,
     17925.36,
-    17878.74
+    17878.74,
+    17839.5
   ],
   "sparkline_30d": [
-    17626.93,
     17658.8,
     17680.97,
     17684.32,
@@ -49,19 +48,20 @@
     17881.48,
     17956.48,
     17925.36,
-    17878.74
+    17878.74,
+    17839.5
   ],
   "top_gainer": {
-    "name": "30th Celebration Knock Out Collection",
-    "change_pct": 3.07,
-    "latest_price": 20.48,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704152_200w.jpg"
+    "name": "Pitch Black Elite Trainer Box",
+    "change_pct": 3.71,
+    "latest_price": 78.29,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692947_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Pitch Black Elite Trainer Box",
-    "change_pct": 10.93,
-    "latest_price": 75.49,
+    "change_pct": 10.07,
+    "latest_price": 78.29,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692947_200w.jpg"
   },
-  "updated_at": "2026-12-07T02:13:20Z"
+  "updated_at": "2026-12-08T06:58:21Z"
 }
