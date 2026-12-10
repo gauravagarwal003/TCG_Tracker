@@ -1,27 +1,25 @@
 {
-  "latest_date": "2026-12-08",
-  "previous_date": "2026-12-07",
-  "total_value": 17918.74,
+  "latest_date": "2026-12-10",
+  "previous_date": "2026-12-09",
+  "total_value": 17901.24,
   "cost_basis": 7930.77,
-  "gain_loss": 9987.97,
-  "return_pct": 125.94,
-  "day_value_change": 79.24,
+  "gain_loss": 9970.47,
+  "return_pct": 125.72,
+  "day_value_change": 0.0,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 79.24,
-  "day_gain_loss_pct": 0.44,
+  "day_gain_loss": 0.0,
+  "day_gain_loss_pct": 0.0,
   "holdings_count": 91,
   "sparkline_7d": [
-    17855.38,
-    17881.48,
     17956.48,
     17925.36,
     17878.74,
     17839.5,
-    17918.74
+    17918.74,
+    17901.24,
+    17901.24
   ],
   "sparkline_30d": [
-    17680.97,
-    17684.32,
     18168.03,
     18107.95,
     18069.42,
@@ -49,19 +47,16 @@
     17925.36,
     17878.74,
     17839.5,
-    17918.74
+    17918.74,
+    17901.24,
+    17901.24
   ],
-  "top_gainer": {
-    "name": "Double Pack Set Vol. 13",
-    "change_pct": 6.0,
-    "latest_price": 24.56,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/712907_200w.jpg"
-  },
+  "top_gainer": null,
   "top_weekly_gainer": {
-    "name": "Pitch Black Booster Bundle",
-    "change_pct": 8.57,
-    "latest_price": 41.42,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692942_200w.jpg"
+    "name": "Pitch Black Elite Trainer Box",
+    "change_pct": 7.86,
+    "latest_price": 77.55,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/692947_200w.jpg"
   },
-  "updated_at": "2026-12-09T05:17:05Z"
+  "updated_at": "2026-12-10T09:10:35Z"
 }
