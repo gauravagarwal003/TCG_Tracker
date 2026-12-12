@@ -1,0 +1,4 @@
+py7zr>=0.22.0
+requests>=2.0
+pytz>=2023.0
+google-auth>=2.0.0

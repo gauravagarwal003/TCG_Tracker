@@ -412,6 +412,138 @@ export async function getAllProductMappings() {
     return Array.from(byKey.values());
 }
 
+function cleanPositivePriceMap(rawPrices) {
+    const cleaned = {};
+    for (const [dateStr, val] of Object.entries(rawPrices || {})) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr))) continue;
+        const num = Number(val);
+        if (Number.isFinite(num) && num > 0) {
+            cleaned[String(dateStr)] = Math.round(num * 100) / 100;
+        }
+    }
+    return cleaned;
+}
+
+function productPriceDocId(categoryId, groupId, productId) {
+    const cid = parseInt(categoryId, 10);
+    if (!Number.isFinite(cid) || cid <= 0) {
+        throw new Error(`Invalid categoryId for product_prices: ${categoryId}`);
+    }
+    return `${cid}_${String(groupId)}_${String(productId)}`;
+}
+
+export async function getProductPrices(categoryId, groupId, productId) {
+    const activeDb = getDb();
+    if (!activeDb) return {};
+    try {
+        const ref = doc(activeDb, "product_prices", productPriceDocId(categoryId, groupId, productId));
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return {};
+        return cleanPositivePriceMap(snap.data()?.prices);
+    } catch (error) {
+        console.warn("Error loading Firestore product prices:", error);
+        return {};
+    }
+}
+
+export async function getAllProductPrices() {
+    const activeDb = getDb();
+    const map = new Map();
+    if (!activeDb) return map;
+    try {
+        const snapshot = await getDocs(query(collection(activeDb, "product_prices")));
+        for (const docSnap of snapshot.docs) {
+            const data = docSnap.data() || {};
+            if (data.categoryId == null || data.group_id == null || data.product_id == null) continue;
+            const key = `${String(data.categoryId)}|${String(data.group_id)}|${String(data.product_id)}`;
+            const cleaned = cleanPositivePriceMap(data.prices);
+            if (Object.keys(cleaned).length > 0) {
+                map.set(key, cleaned);
+            }
+        }
+    } catch (error) {
+        console.warn("Error loading Firestore product_prices collection:", error);
+    }
+    return map;
+}
+
+export async function saveProductPrices(categoryId, groupId, productId, newPrices) {
+    const activeDb = getDb();
+    const cleanedNew = cleanPositivePriceMap(newPrices);
+    if (!activeDb || Object.keys(cleanedNew).length === 0) return cleanedNew;
+
+    const cid = parseInt(categoryId, 10);
+    const docId = productPriceDocId(cid, groupId, productId);
+    const ref = doc(activeDb, "product_prices", docId);
+
+    let merged = cleanedNew;
+    try {
+        const existingSnap = await getDoc(ref);
+        if (existingSnap.exists()) {
+            merged = {
+                ...cleanPositivePriceMap(existingSnap.data()?.prices),
+                ...cleanedNew,
+            };
+        }
+        await setDoc(ref, {
+            categoryId: cid,
+            group_id: String(groupId),
+            product_id: String(productId),
+            prices: merged,
+            updated_at: new Date().toISOString(),
+        });
+    } catch (error) {
+        console.warn("Failed to cache product_prices in Firestore:", error);
+    }
+    return merged;
+}
+
+export async function fetchAndCachePrices(requests) {
+    if (!Array.isArray(requests) || requests.length === 0) return {};
+    const apiUrl = typeof window !== "undefined" ? window.TCGFirebase?.priceApiUrl : "";
+    if (!apiUrl) {
+        throw new Error("On-demand price API URL is not configured.");
+    }
+    const user = (typeof window !== "undefined")
+        ? (window.TCGAuth?.getCurrentUser?.() || window.TCGFirebase?.auth?.currentUser)
+        : null;
+    if (!user || typeof user.getIdToken !== "function") {
+        throw new Error("You must be signed in to fetch live price data.");
+    }
+
+    const idToken = await user.getIdToken();
+    const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ requests }),
+    });
+
+    let payload = null;
+    try {
+        payload = await response.json();
+    } catch (err) {
+        payload = null;
+    }
+
+    if (!response.ok || !payload?.success) {
+        throw new Error(
+            payload?.error || `Price API returned HTTP ${response.status}. All required price retrievals must succeed without fail-safe fallback.`
+        );
+    }
+
+    const pricesByKey = payload.prices || {};
+    await Promise.all(
+        Object.entries(pricesByKey).map(([key, priceMap]) => {
+            const [cid, gid, pid] = key.split("|");
+            return saveProductPrices(cid, gid, pid, priceMap);
+        })
+    );
+    return pricesByKey;
+}
+
 window.TCGFirestore = {
     initDB,
     getDb,
@@ -426,4 +558,8 @@ window.TCGFirestore = {
     getAllProductMappings,
     getProductMapping,
     saveProductMapping,
+    getProductPrices,
+    getAllProductPrices,
+    saveProductPrices,
+    fetchAndCachePrices,
 };

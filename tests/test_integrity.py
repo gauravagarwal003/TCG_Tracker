@@ -125,6 +125,40 @@ class TestDataIntegrity(unittest.TestCase):
             f"Price coverage check failed for PID 654160 on 2026-01-05. missing_owned: {missing_owned}, missing_tx: {missing_tx}"
         )
 
+    def test_pid_704190_and_704191_price_coverage_from_2026_12_07(self):
+        """PIDs 704190 ([Day]) and 704191 ([Night]) must have mappings and price coverage from 2026-12-07 through 2026-12-10."""
+        from engine import get_mapping
+        expected_products = [
+            ("704190", "30th Celebration Ultra-Premium Collection [Day]"),
+            ("704191", "30th Celebration Ultra-Premium Collection [Night]"),
+        ]
+        for pid, expected_name in expected_products:
+            with self.subTest(pid=pid):
+                mapping = get_mapping("24722", pid)
+                self.assertIsNotNone(mapping)
+                self.assertEqual(mapping.get("name"), expected_name)
+                self.assertEqual(str(mapping.get("categoryId")), "3")
+
+                synthetic_tx = [{
+                    "id": f"synthetic-{pid}-txn",
+                    "date_received": "2026-12-07",
+                    "type": "BUY",
+                    "items": [{
+                        "categoryId": 3,
+                        "group_id": "24722",
+                        "product_id": pid,
+                        "name": expected_name,
+                        "quantity": 1,
+                    }],
+                }]
+                is_valid, missing_owned, missing_tx = validate_price_coverage(
+                    synthetic_tx, as_of_date="2026-12-10"
+                )
+                self.assertTrue(
+                    is_valid,
+                    f"Price coverage check failed for PID {pid} on 2026-12-07..2026-12-10. missing_owned: {missing_owned}, missing_tx: {missing_tx}",
+                )
+
     def test_item_normalization_canonicalizes_group_id(self):
         """Items with missing or mismatched group_id must be canonicalized from mappings."""
         from engine import normalize_transactions_for_pricing

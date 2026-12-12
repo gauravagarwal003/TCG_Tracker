@@ -5,7 +5,7 @@
  */
 
 import { onAuthStateChanged, signOut as firebaseSignOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { initDB } from "./firestore-data.js";
+import { initDB } from "./firestore-data.js?v=20261210";
 
 (function() {
     "use strict";

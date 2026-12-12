@@ -4,3 +4,4 @@ requests>=2.0
 gunicorn
 python-dotenv
 firebase-admin>=6.5.0
+py7zr>=0.22.0

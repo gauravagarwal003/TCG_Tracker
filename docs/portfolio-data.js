@@ -101,6 +101,19 @@ function formatDate(date) {
     return date.toISOString().slice(0, 10);
 }
 
+export function getTodayPstDateStr() {
+    try {
+        return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Los_Angeles',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+        }).format(new Date());
+    } catch (err) {
+        return formatDate(new Date());
+    }
+}
+
 function addDays(date, days) {
     const next = new Date(date.getTime());
     next.setUTCDate(next.getUTCDate() + days);
@@ -150,7 +163,7 @@ function loadPriceMap(categoryId, groupId, productId, mappings = null) {
             `prices/${cid}/${gid}/${pid}.json?cb=${Date.now()}`,
             `/prices/${cid}/${gid}/${pid}.json?cb=${Date.now()}`,
             `docs/prices/${cid}/${gid}/${pid}.json?cb=${Date.now()}`,
-            `https://raw.githubusercontent.com/gauravagarwal003/TCG_Tracker/main/prices/${cid}/${gid}/${pid}.json`,
+            `https://raw.githubusercontent.com/gauravagarwal003/TCG_Tracker/main/prices/${cid}/${gid}/${pid}.json?cb=${Date.now()}`,
         ];
 
         if (Array.isArray(mappings)) {
@@ -162,7 +175,7 @@ function loadPriceMap(categoryId, groupId, productId, mappings = null) {
                     `prices/${canonCid}/${canonGid}/${pid}.json?cb=${Date.now()}`,
                     `/prices/${canonCid}/${canonGid}/${pid}.json?cb=${Date.now()}`,
                     `docs/prices/${canonCid}/${canonGid}/${pid}.json?cb=${Date.now()}`,
-                    `https://raw.githubusercontent.com/gauravagarwal003/TCG_Tracker/main/prices/${canonCid}/${canonGid}/${pid}.json`
+                    `https://raw.githubusercontent.com/gauravagarwal003/TCG_Tracker/main/prices/${canonCid}/${canonGid}/${pid}.json?cb=${Date.now()}`
                 );
             }
         }
@@ -283,12 +296,144 @@ function computeCostBasisDeltas(transactions) {
     return deltas;
 }
 
-async function loadPriceMaps(keys, mappings = null) {
+async function loadPriceMaps(keys, mappings = null, firestorePriceMaps = null) {
     const entries = await Promise.all(keys.map(async (key) => {
-        const priceMap = await loadPriceMap(key.categoryId, key.groupId, key.productId, mappings);
-        return [key.key, priceMap || {}];
+        const staticMap = await loadPriceMap(key.categoryId, key.groupId, key.productId, mappings);
+        const fsMap = firestorePriceMaps?.get(key.key) || {};
+        return [key.key, { ...(staticMap || {}), ...fsMap }];
     }));
     return new Map(entries);
+}
+
+function buildChunkedPriceRequests(rangesByKey, priceMaps, maxDays = 90) {
+    const requests = [];
+    for (const [key, [rangeStart, rangeEnd]] of rangesByKey.entries()) {
+        const [categoryId, groupId, productId] = key.split('|');
+        const existingPrices = priceMaps.get(key) || {};
+        let cur = parseDate(rangeStart);
+        const end = parseDate(rangeEnd);
+        while (cur <= end) {
+            const sliceEnd = addDays(cur, maxDays - 1);
+            const boundedEnd = sliceEnd <= end ? sliceEnd : end;
+            requests.push({
+                categoryId: Number(categoryId) || categoryId,
+                group_id: groupId,
+                product_id: productId,
+                start_date: formatDate(cur),
+                end_date: formatDate(boundedEnd),
+                existing_prices: existingPrices,
+            });
+            cur = addDays(boundedEnd, 1);
+        }
+    }
+    return requests;
+}
+
+function collectDashboardMissingRanges(txns, inventory, priceMaps, todayDateStr, targetEndStr) {
+    const ranges = new Map();
+    const recordRange = (key, startStr, endStr) => {
+        if (!startStr || !endStr || startStr > endStr) return;
+        const existing = ranges.get(key);
+        if (!existing) {
+            ranges.set(key, [startStr, endStr]);
+        } else {
+            ranges.set(key, [
+                startStr < existing[0] ? startStr : existing[0],
+                endStr > existing[1] ? endStr : existing[1],
+            ]);
+        }
+    };
+
+    for (const [key, inv] of inventory.entries()) {
+        const priceMap = priceMaps.get(key) || {};
+        const sortedDates = Array.from(inv.keys()).sort();
+        const firstPosDate = sortedDates.find((d) => d <= todayDateStr && (inv.get(d) || 0) > 0);
+        if (firstPosDate) {
+            const prior = getLatestPriceOnOrBefore(priceMap, firstPosDate);
+            if (!prior || prior <= 0) {
+                recordRange(key, firstPosDate, targetEndStr >= firstPosDate ? targetEndStr : todayDateStr);
+            }
+        }
+        const currentQty = getQuantityOnDate(inv, todayDateStr);
+        if (currentQty > 0 && getLatestPriceOnOrBefore(priceMap, todayDateStr) <= 0) {
+            const firstOwned = firstPosDate || todayDateStr;
+            recordRange(key, firstOwned, todayDateStr);
+        }
+    }
+
+    for (const txn of txns) {
+        const type = String(txn.type || '').toUpperCase();
+        const dateStr = txn.date_received || '';
+        if ((type !== 'TRADE' && type !== 'TRADE IN') || !dateStr || dateStr > todayDateStr) continue;
+        if (Number(txn.amount || 0) > 0) continue;
+        const items = type === 'TRADE' ? (txn.items_in || []) : (txn.items || []);
+        for (const item of items) {
+            if (item?.categoryId == null || item?.group_id == null || item?.product_id == null) continue;
+            const key = asKey(item.categoryId, item.group_id, item.product_id);
+            const priceMap = priceMaps.get(key) || {};
+            if (getLatestPriceOnOrBefore(priceMap, dateStr) <= 0) {
+                recordRange(key, dateStr, targetEndStr >= dateStr ? targetEndStr : dateStr);
+            }
+        }
+    }
+
+    return ranges;
+}
+
+export async function ensurePriceCoverageForTransaction(txnData) {
+    if (!txnData || typeof txnData !== 'object') return {};
+    const mappings = await loadMappings();
+    const normTxn = normalizeTransactions([txnData], mappings)[0];
+    const keys = extractProductKeys([normTxn]);
+    if (!keys.length) return {};
+
+    const startDate = String(normTxn.date_received || '').slice(0, 10);
+    const todayPst = getTodayPstDateStr();
+    if (!startDate || startDate > todayPst) return {};
+
+    const firestoreEntries = await Promise.all(
+        keys.map(async (k) => {
+            const fsPrices = (globalThis?.TCGFirestore?.getProductPrices)
+                ? await globalThis.TCGFirestore.getProductPrices(k.categoryId, k.groupId, k.productId)
+                : {};
+            return [k.key, fsPrices || {}];
+        })
+    );
+    const firestorePriceMaps = new Map(firestoreEntries);
+    const priceMaps = await loadPriceMaps(keys, mappings, firestorePriceMaps);
+
+    const missingRanges = new Map();
+    for (const k of keys) {
+        const priceMap = priceMaps.get(k.key) || {};
+        let minMissing = null;
+        let maxMissing = null;
+        let cur = parseDate(startDate);
+        const end = parseDate(todayPst);
+        while (cur <= end) {
+            const dStr = formatDate(cur);
+            if (!priceMap[dStr] || Number(priceMap[dStr]) <= 0) {
+                if (!minMissing) minMissing = dStr;
+                maxMissing = dStr;
+            }
+            cur = addDays(cur, 1);
+        }
+        if (minMissing && maxMissing) {
+            missingRanges.set(k.key, [minMissing, maxMissing]);
+        }
+    }
+
+    if (missingRanges.size === 0) return {};
+
+    if (!globalThis?.TCGFirestore?.fetchAndCachePrices) {
+        throw new Error('On-demand price fetcher is unavailable. All required price retrievals must succeed without fail-safe fallback.');
+    }
+
+    const requests = buildChunkedPriceRequests(missingRanges, priceMaps);
+    const fetched = await globalThis.TCGFirestore.fetchAndCachePrices(requests);
+    for (const key of missingRanges.keys()) {
+        PRICE_CACHE.delete(key);
+    }
+    return fetched;
 }
 
 export async function computeDashboardSnapshot(transactions) {
@@ -325,14 +470,33 @@ export async function computeDashboardSnapshot(transactions) {
     }
 
     const keys = extractProductKeys(txns);
-    const priceMaps = await loadPriceMaps(keys, mappings);
+    const firestorePriceMaps = (globalThis?.TCGFirestore?.getAllProductPrices)
+        ? await globalThis.TCGFirestore.getAllProductPrices().catch(() => new Map())
+        : new Map();
+    const priceMaps = await loadPriceMaps(keys, mappings, firestorePriceMaps);
     const inventory = computeInventoryTimeline(txns);
     const costBasisDeltas = computeCostBasisDeltas(txns);
 
     const sortedTxDates = txns.map((t) => t.date_received).filter(Boolean).sort();
     const startDate = parseDate(sortedTxDates[0]);
-    const todayDateStr = formatDate(new Date());
-    const lastPriceDate = getLatestPriceDate(priceMaps);
+    const todayDateStr = getTodayPstDateStr();
+    const maxTxDateStr = sortedTxDates[sortedTxDates.length - 1] || todayDateStr;
+    let lastPriceDate = getLatestPriceDate(priceMaps);
+    const initialTargetEnd = (lastPriceDate && lastPriceDate < todayDateStr)
+        ? (maxTxDateStr > lastPriceDate ? (maxTxDateStr < todayDateStr ? maxTxDateStr : todayDateStr) : lastPriceDate)
+        : todayDateStr;
+
+    const missingRanges = collectDashboardMissingRanges(txns, inventory, priceMaps, todayDateStr, initialTargetEnd);
+    if (missingRanges.size > 0 && globalThis?.TCGFirestore?.fetchAndCachePrices && (globalThis?.TCGAuth?.getCurrentUser?.() || globalThis?.TCGFirebase?.auth?.currentUser)) {
+        const requests = buildChunkedPriceRequests(missingRanges, priceMaps);
+        const fetched = await globalThis.TCGFirestore.fetchAndCachePrices(requests);
+        for (const [key, newPrices] of Object.entries(fetched || {})) {
+            priceMaps.set(key, { ...(priceMaps.get(key) || {}), ...newPrices });
+            PRICE_CACHE.delete(key);
+        }
+        lastPriceDate = getLatestPriceDate(priceMaps);
+    }
+
     const endDateStr = lastPriceDate && lastPriceDate < todayDateStr ? lastPriceDate : todayDateStr;
     const endDate = parseDate(endDateStr);
 

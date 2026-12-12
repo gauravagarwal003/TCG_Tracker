@@ -1,4 +1,48 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users/{userId}
+//   - updated_at: string (optional, <= 64 chars)
+//
+// Collection: users/{userId}/transactions/{txnId}
+//   - id: string (optional, <= 64 chars)
+//   - type: string (required, 'BUY' | 'SELL' | 'OPEN' | 'TRADE' | 'TRADE IN' | 'TRADE OUT')
+//   - date_received: string (required, YYYY-MM-DD, 10 chars)
+//   - date_purchased: string (optional, <= 10 chars)
+//   - amount: number (optional, >= 0)
+//   - cost_basis_in: number (optional, >= 0)
+//   - cost_basis_out: number (optional, >= 0)
+//   - items / items_in / items_out: list (optional, <= 100 items)
+//   - method / place / notes / created_at / updated_at / migrated_at / migrated_from: string (optional, bounded)
+//
+// Collection: users/{userId}/holdings/{holdingId}
+//   - derived holding snapshot fields (optional legacy subcollection)
+//
+// Collection: users/{userId}/meta/{metaId}
+//   - legacy_seeded: bool, seeded_at: string, source: string, total_seeded: number
+//
+// Collection: product_mappings/{groupId_productId}
+//   - name: string (required, 1..200 chars)
+//   - product_id: string (required, 1..32 chars)
+//   - group_id: string (required, 1..32 chars)
+//   - categoryId: number (required, > 0)
+//   - imageUrl: string (required, <= 500 chars)
+//   - url: string (required, <= 500 chars)
+//   - updated_at: string (required, 1..64 chars)
+//   - created_at: string (optional, <= 64 chars)
+//
+// Collection: product_prices/{categoryId_groupId_productId}
+//   - categoryId: int (required, > 0)
+//   - group_id: string (required, 1..32 chars)
+//   - product_id: string (required, 1..32 chars)
+//   - prices: map (required, 1..2000 entries of YYYY-MM-DD -> positive float)
+//   - updated_at: string (required, 1..64 chars)
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -8,6 +52,7 @@ service cloud.firestore {
 
     function isOwnerEmail() {
       return signedIn()
+        && request.auth.token.email_verified == true
         && request.auth.token.email == 'gagarwal003@gmail.com';
     }
 
@@ -15,8 +60,81 @@ service cloud.firestore {
       return isOwnerEmail() && request.auth.uid == userId;
     }
 
+    function isOptionalBoundedString(data, field, maxLen) {
+      return !(field in data)
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalNonNegNumber(data, field) {
+      return !(field in data)
+        || (data[field] is number && data[field] >= 0);
+    }
+
+    function isOptionalBoundedList(data, field, maxItems) {
+      return !(field in data)
+        || (data[field] is list && data[field].size() <= maxItems);
+    }
+
+    function validUserRootShape() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['updated_at'])
+        && isOptionalBoundedString(data, 'updated_at', 64);
+    }
+
+    function validTransactionShape() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'id',
+          'type',
+          'date_received',
+          'date_purchased',
+          'amount',
+          'cost_basis_in',
+          'cost_basis_out',
+          'items',
+          'items_in',
+          'items_out',
+          'method',
+          'place',
+          'notes',
+          'created_at',
+          'updated_at',
+          'migrated_at',
+          'migrated_from'
+        ])
+        && data.keys().hasAll(['type', 'date_received'])
+        && data.type in ['BUY', 'SELL', 'OPEN', 'TRADE', 'TRADE IN', 'TRADE OUT']
+        && data.date_received is string
+        && data.date_received.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && (!('date_purchased' in data) || (data.date_purchased is string && (data.date_purchased == '' || data.date_purchased.matches('^\\d{4}-\\d{2}-\\d{2}$'))))
+        && isOptionalBoundedString(data, 'id', 64)
+        && isOptionalNonNegNumber(data, 'amount')
+        && isOptionalNonNegNumber(data, 'cost_basis_in')
+        && isOptionalNonNegNumber(data, 'cost_basis_out')
+        && isOptionalBoundedList(data, 'items', 100)
+        && isOptionalBoundedList(data, 'items_in', 100)
+        && isOptionalBoundedList(data, 'items_out', 100)
+        && isOptionalBoundedString(data, 'method', 64)
+        && isOptionalBoundedString(data, 'place', 200)
+        && isOptionalBoundedString(data, 'notes', 2000)
+        && isOptionalBoundedString(data, 'created_at', 64)
+        && isOptionalBoundedString(data, 'updated_at', 64)
+        && isOptionalBoundedString(data, 'migrated_at', 64)
+        && isOptionalBoundedString(data, 'migrated_from', 64);
+    }
+
+    function validMetaShape() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['legacy_seeded', 'seeded_at', 'source', 'total_seeded'])
+        && (!('legacy_seeded' in data) || data.legacy_seeded is bool)
+        && isOptionalBoundedString(data, 'seeded_at', 64)
+        && isOptionalBoundedString(data, 'source', 64)
+        && isOptionalNonNegNumber(data, 'total_seeded');
+    }
+
     function validProductMappingShape() {
-      return request.resource.data.keys().hasOnly([
+      let data = request.resource.data;
+      return data.keys().hasOnly([
         'name',
         'product_id',
         'group_id',
@@ -26,39 +144,107 @@ service cloud.firestore {
         'updated_at',
         'created_at'
       ])
-      && request.resource.data.name is string
-      && request.resource.data.name.size() > 0
-      && request.resource.data.name.size() <= 200
-      && request.resource.data.product_id is string
-      && request.resource.data.group_id is string
-      && request.resource.data.categoryId is number
-      && request.resource.data.imageUrl is string
-      && request.resource.data.url is string
-      && request.resource.data.updated_at is string;
+      && data.keys().hasAll([
+        'name',
+        'product_id',
+        'group_id',
+        'categoryId',
+        'imageUrl',
+        'url',
+        'updated_at'
+      ])
+      && data.name is string
+      && data.name.size() > 0
+      && data.name.size() <= 200
+      && data.product_id is string
+      && data.product_id.size() > 0
+      && data.product_id.size() <= 32
+      && data.group_id is string
+      && data.group_id.size() > 0
+      && data.group_id.size() <= 32
+      && data.categoryId is number
+      && data.categoryId > 0
+      && data.imageUrl is string
+      && data.imageUrl.size() <= 500
+      && data.url is string
+      && data.url.size() <= 500
+      && data.updated_at is string
+      && data.updated_at.size() > 0
+      && data.updated_at.size() <= 64
+      && isOptionalBoundedString(data, 'created_at', 64);
+    }
+
+    function validProductPriceShape() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+        'categoryId',
+        'group_id',
+        'product_id',
+        'prices',
+        'updated_at'
+      ])
+      && data.keys().hasAll([
+        'categoryId',
+        'group_id',
+        'product_id',
+        'prices',
+        'updated_at'
+      ])
+      && data.categoryId is int
+      && data.categoryId > 0
+      && data.group_id is string
+      && data.group_id.size() > 0
+      && data.group_id.size() <= 32
+      && data.product_id is string
+      && data.product_id.size() > 0
+      && data.product_id.size() <= 32
+      && data.prices is map
+      && data.prices.size() > 0
+      && data.prices.size() <= 2000
+      && data.updated_at is string
+      && data.updated_at.size() > 0
+      && data.updated_at.size() <= 64;
     }
 
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validUserRootShape();
+      allow delete: if isOwner(userId);
 
       match /transactions/{txnId} {
-        allow read, write: if isOwner(userId);
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validTransactionShape();
+        allow delete: if isOwner(userId);
       }
 
       match /holdings/{holdingId} {
-        allow read, write: if isOwner(userId);
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && request.resource.data.keys().size() <= 32;
       }
 
       match /meta/{metaId} {
-        allow read, write: if isOwner(userId);
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validMetaShape();
+        allow delete: if isOwner(userId);
       }
     }
 
     // Shared mapping metadata used by product search/autocomplete.
     match /product_mappings/{docId} {
-        allow read: if isOwnerEmail();
-        allow write: if isOwnerEmail()
+      allow read: if isOwnerEmail();
+      allow create, update: if isOwnerEmail()
         && validProductMappingShape()
         && docId == (request.resource.data.group_id + '_' + request.resource.data.product_id);
+      allow delete: if isOwnerEmail();
+    }
+
+    // Shared on-demand price cache populated from authenticated tcgcsv fetches.
+    match /product_prices/{docId} {
+      allow read: if isOwnerEmail();
+      allow create, update: if isOwnerEmail()
+        && validProductPriceShape()
+        && docId == (string(request.resource.data.categoryId) + '_' + request.resource.data.group_id + '_' + request.resource.data.product_id);
+      allow delete: if isOwnerEmail();
     }
 
     // Default deny for anything not explicitly allowed above.

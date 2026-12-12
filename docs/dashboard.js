@@ -1,5 +1,5 @@
-import { ensureLegacyDataSeeded, getUserTransactions } from './firestore-data.js';
-import { computeDashboardSnapshot } from './portfolio-data.js?v=1775199999';
+import { ensureLegacyDataSeeded, getUserTransactions } from './firestore-data.js?v=20261210';
+import { computeDashboardSnapshot } from './portfolio-data.js?v=20261210';
 
 function escapeHtml(str) {
     return String(str)

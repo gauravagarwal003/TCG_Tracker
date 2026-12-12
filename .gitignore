@@ -84,3 +84,7 @@ price_gaps.json
 .claude/
 .cortex/
 skills-lock.json
+
+# Vercel CLI local project link state
+.vercel/
+price_api/.vercel/

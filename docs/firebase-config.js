@@ -22,6 +22,7 @@ const firebaseConfig = {
 };
 
 const authorizedOwnerEmail = "gagarwal003@gmail.com";
+const priceApiUrl = "https://tcg-tracker-price-api.vercel.app/api/prices";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -50,6 +51,7 @@ window.TCGFirebase = {
     auth,
     db,
     authorizedOwnerEmail,
+    priceApiUrl,
     analytics: () => analytics,
     loginWithGoogle,
     logoutGoogle,
