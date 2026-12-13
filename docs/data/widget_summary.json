@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-12",
-  "previous_date": "2026-12-11",
-  "total_value": 18548.76,
+  "latest_date": "2026-12-13",
+  "previous_date": "2026-12-12",
+  "total_value": 18505.23,
   "cost_basis": 8248.29,
-  "gain_loss": 10300.47,
-  "return_pct": 124.88,
-  "day_value_change": 55.96,
+  "gain_loss": 10256.94,
+  "return_pct": 124.35,
+  "day_value_change": -43.53,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 55.96,
-  "day_gain_loss_pct": 0.3,
+  "day_gain_loss": -43.53,
+  "day_gain_loss_pct": -0.23,
   "holdings_count": 93,
   "sparkline_7d": [
-    17878.74,
     18456.8,
     18511.92,
     18455.68,
     18514.34,
     18492.8,
-    18548.76
+    18548.76,
+    18505.23
   ],
   "sparkline_30d": [
-    18069.42,
     17970.7,
     17911.22,
     17908.68,
@@ -49,19 +48,20 @@
     18455.68,
     18514.34,
     18492.8,
-    18548.76
+    18548.76,
+    18505.23
   ],
   "top_gainer": {
-    "name": "151 Booster Bundle",
-    "change_pct": 6.87,
-    "latest_price": 173.85,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/502000_200w.jpg"
+    "name": "Prismatic Evolutions Booster Bundle",
+    "change_pct": 4.58,
+    "latest_price": 75.07,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600518_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Phantasmal Flames Booster Bundle",
-    "change_pct": 9.19,
-    "latest_price": 85.07,
+    "change_pct": 11.5,
+    "latest_price": 85.6,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/654160_200w.jpg"
   },
-  "updated_at": "2026-12-12T18:21:12Z"
+  "updated_at": "2026-12-13T08:58:30Z"
 }
