@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-13",
-  "previous_date": "2026-12-12",
-  "total_value": 18505.23,
+  "latest_date": "2026-12-14",
+  "previous_date": "2026-12-13",
+  "total_value": 18534.93,
   "cost_basis": 8248.29,
-  "gain_loss": 10256.94,
-  "return_pct": 124.35,
-  "day_value_change": -43.53,
+  "gain_loss": 10286.64,
+  "return_pct": 124.71,
+  "day_value_change": 29.7,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": -43.53,
-  "day_gain_loss_pct": -0.23,
+  "day_gain_loss": 29.7,
+  "day_gain_loss_pct": 0.16,
   "holdings_count": 93,
   "sparkline_7d": [
-    18456.8,
     18511.92,
     18455.68,
     18514.34,
     18492.8,
     18548.76,
-    18505.23
+    18505.23,
+    18534.93
   ],
   "sparkline_30d": [
-    17970.7,
     17911.22,
     17908.68,
     17905.72,
@@ -49,19 +48,20 @@
     18514.34,
     18492.8,
     18548.76,
-    18505.23
+    18505.23,
+    18534.93
   ],
   "top_gainer": {
-    "name": "Prismatic Evolutions Booster Bundle",
-    "change_pct": 4.58,
-    "latest_price": 75.07,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600518_200w.jpg"
+    "name": "30th Celebration Ultra-Premium Collection [Night]",
+    "change_pct": 10.86,
+    "latest_price": 338.48,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704191_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Phantasmal Flames Booster Bundle",
-    "change_pct": 11.5,
-    "latest_price": 85.6,
+    "change_pct": 10.03,
+    "latest_price": 85.26,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/654160_200w.jpg"
   },
-  "updated_at": "2026-12-13T08:58:30Z"
+  "updated_at": "2026-12-14T09:18:27Z"
 }
