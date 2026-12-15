@@ -511,6 +511,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const showAmount = (isBuy || isSell);
         amountGroup.style.display = showAmount ? '' : 'none';
+        if (amountInput) {
+            amountInput.required = showAmount;
+            amountInput.disabled = !showAmount;
+            if (!showAmount && isOpen) amountInput.value = '0';
+        }
+        stdFields.querySelectorAll('.std-qty').forEach(el => {
+            el.required = !isTrade;
+            el.disabled = isTrade;
+        });
+        tradeFields.querySelectorAll('.trade-qty').forEach(el => {
+            el.required = isTrade;
+            el.disabled = !isTrade;
+        });
         purchaseDateCol.style.display = isBuy ? '' : 'none';
         placeMethodRow.style.display = (isBuy || isSell) ? '' : 'none';
 
@@ -1239,7 +1252,7 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 const itemsField = document.getElementById('items_json_hidden');
                 txnData.items = JSON.parse(itemsField?.value || '[]');
-                txnData.amount = parseFloat(amountInput.value) || 0;
+                txnData.amount = type === 'OPEN' ? 0 : (parseFloat(amountInput.value) || 0);
             }
 
             const ok = await saveTransactionStatic(txnData);

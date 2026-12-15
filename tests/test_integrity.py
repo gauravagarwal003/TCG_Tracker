@@ -256,6 +256,18 @@ class TestDataIntegrity(unittest.TestCase):
         self.assertFalse(ok_edit)
         self.assertIn("future", msg_edit.lower())
 
+    def test_transaction_forms_toggle_hidden_required_inputs(self):
+        """Hidden amount and standard qty inputs must disable required state for OPEN/TRADE."""
+        import os
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for rel_path in ("docs/add-transaction.html", "templates/transaction_form.html"):
+            with self.subTest(path=rel_path):
+                with open(os.path.join(base_dir, rel_path), "r", encoding="utf-8") as fh:
+                    html = fh.read()
+                self.assertIn("amountInput.required = showAmount;", html)
+                self.assertIn("amountInput.disabled = !showAmount;", html)
+                self.assertIn("stdFields.querySelectorAll('.std-qty')", html)
+
 
 if __name__ == "__main__":
     unittest.main()
