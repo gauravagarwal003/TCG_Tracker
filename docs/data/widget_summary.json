@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-14",
-  "previous_date": "2026-12-13",
-  "total_value": 18534.93,
-  "cost_basis": 8248.29,
-  "gain_loss": 10286.64,
-  "return_pct": 124.71,
-  "day_value_change": 29.7,
+  "latest_date": "2026-12-15",
+  "previous_date": "2026-12-14",
+  "total_value": 18639.99,
+  "cost_basis": 8253.24,
+  "gain_loss": 10386.75,
+  "return_pct": 125.85,
+  "day_value_change": 105.06,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 29.7,
-  "day_gain_loss_pct": 0.16,
+  "day_gain_loss": 105.06,
+  "day_gain_loss_pct": 0.57,
   "holdings_count": 93,
   "sparkline_7d": [
-    18511.92,
     18455.68,
     18514.34,
     18492.8,
     18548.76,
     18505.23,
-    18534.93
+    18534.93,
+    18639.99
   ],
   "sparkline_30d": [
-    17911.22,
     17908.68,
     17905.72,
     17844.13,
@@ -49,19 +48,20 @@
     18492.8,
     18548.76,
     18505.23,
-    18534.93
+    18534.93,
+    18639.99
   ],
   "top_gainer": {
-    "name": "30th Celebration Ultra-Premium Collection [Night]",
-    "change_pct": 10.86,
-    "latest_price": 338.48,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704191_200w.jpg"
+    "name": "Ascended Heroes Booster Bundle",
+    "change_pct": 9.16,
+    "latest_price": 86.29,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/668541_200w.jpg"
   },
   "top_weekly_gainer": {
-    "name": "Phantasmal Flames Booster Bundle",
-    "change_pct": 10.03,
-    "latest_price": 85.26,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/654160_200w.jpg"
+    "name": "Ascended Heroes Booster Bundle",
+    "change_pct": 17.15,
+    "latest_price": 86.29,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/668541_200w.jpg"
   },
-  "updated_at": "2026-12-15T02:10:42Z"
+  "updated_at": "2026-12-15T15:13:58Z"
 }

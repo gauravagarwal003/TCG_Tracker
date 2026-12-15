@@ -3005,22 +3005,26 @@
   },
   "2026-12-10": {
     "total_value": 18514.34,
-    "cost_basis": 8248.29
+    "cost_basis": 8253.24
   },
   "2026-12-11": {
     "total_value": 18492.8,
-    "cost_basis": 8248.29
+    "cost_basis": 8253.24
   },
   "2026-12-12": {
     "total_value": 18548.76,
-    "cost_basis": 8248.29
+    "cost_basis": 8253.24
   },
   "2026-12-13": {
     "total_value": 18505.23,
-    "cost_basis": 8248.29
+    "cost_basis": 8253.24
   },
   "2026-12-14": {
     "total_value": 18534.93,
-    "cost_basis": 8248.29
+    "cost_basis": 8253.24
+  },
+  "2026-12-15": {
+    "total_value": 18639.99,
+    "cost_basis": 8253.24
   }
 }
