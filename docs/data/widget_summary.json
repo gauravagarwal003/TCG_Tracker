@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-18",
-  "previous_date": "2026-12-17",
-  "total_value": 18637.68,
+  "latest_date": "2026-12-19",
+  "previous_date": "2026-12-18",
+  "total_value": 18696.58,
   "cost_basis": 8253.24,
-  "gain_loss": 10384.44,
-  "return_pct": 125.82,
-  "day_value_change": 23.23,
+  "gain_loss": 10443.34,
+  "return_pct": 126.54,
+  "day_value_change": 58.9,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 23.23,
-  "day_gain_loss_pct": 0.12,
+  "day_gain_loss": 58.9,
+  "day_gain_loss_pct": 0.32,
   "holdings_count": 93,
   "sparkline_7d": [
-    18548.76,
     18505.23,
     18534.93,
     18639.99,
     18674.51,
     18614.45,
-    18637.68
+    18637.68,
+    18696.58
   ],
   "sparkline_30d": [
-    17813.42,
     17772.12,
     17777.27,
     17685.78,
@@ -49,19 +48,20 @@
     18639.99,
     18674.51,
     18614.45,
-    18637.68
+    18637.68,
+    18696.58
   ],
   "top_gainer": {
-    "name": "30th Celebration Pokemon Center Elite Trainer Box",
-    "change_pct": 8.35,
-    "latest_price": 300.13,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704144_200w.jpg"
+    "name": "Prismatic Evolutions Elite Trainer Box",
+    "change_pct": 9.18,
+    "latest_price": 132.82,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593355_200w.jpg"
   },
   "top_weekly_gainer": {
-    "name": "Aura Seeker Booster Pack",
-    "change_pct": 19.53,
-    "latest_price": 2.57,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/735157_200w.jpg"
+    "name": "Adventure on Kami's Island Booster Box",
+    "change_pct": 16.06,
+    "latest_price": 249.17,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/682057_200w.jpg"
   },
-  "updated_at": "2026-12-19T00:04:36Z"
+  "updated_at": "2026-12-19T23:42:14Z"
 }
