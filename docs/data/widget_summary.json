@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-19",
-  "previous_date": "2026-12-18",
-  "total_value": 18696.58,
-  "cost_basis": 8253.24,
-  "gain_loss": 10443.34,
-  "return_pct": 126.54,
-  "day_value_change": 58.9,
+  "latest_date": "2026-12-20",
+  "previous_date": "2026-12-19",
+  "total_value": 18794.48,
+  "cost_basis": 8310.63,
+  "gain_loss": 10483.85,
+  "return_pct": 126.15,
+  "day_value_change": 41.43,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 58.9,
-  "day_gain_loss_pct": 0.32,
-  "holdings_count": 93,
+  "day_gain_loss": 41.43,
+  "day_gain_loss_pct": 0.22,
+  "holdings_count": 95,
   "sparkline_7d": [
-    18505.23,
     18534.93,
     18639.99,
     18674.51,
-    18614.45,
-    18637.68,
-    18696.58
+    18635.77,
+    18659.39,
+    18753.05,
+    18794.48
   ],
   "sparkline_30d": [
-    17772.12,
     17777.27,
     17685.78,
     17673.7,
@@ -47,21 +46,22 @@
     18534.93,
     18639.99,
     18674.51,
-    18614.45,
-    18637.68,
-    18696.58
+    18635.77,
+    18659.39,
+    18753.05,
+    18794.48
   ],
   "top_gainer": {
-    "name": "Prismatic Evolutions Elite Trainer Box",
-    "change_pct": 9.18,
-    "latest_price": 132.82,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593355_200w.jpg"
+    "name": "30th Celebration Ultra-Premium Collection [Night]",
+    "change_pct": 8.96,
+    "latest_price": 353.55,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704191_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Adventure on Kami's Island Booster Box",
-    "change_pct": 16.06,
-    "latest_price": 249.17,
+    "change_pct": 17.86,
+    "latest_price": 253.23,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/682057_200w.jpg"
   },
-  "updated_at": "2026-12-19T23:42:14Z"
+  "updated_at": "2026-12-21T00:07:53Z"
 }
