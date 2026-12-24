@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-22",
-  "previous_date": "2026-12-21",
-  "total_value": 18975.79,
+  "latest_date": "2026-12-23",
+  "previous_date": "2026-12-22",
+  "total_value": 18992.09,
   "cost_basis": 8310.63,
-  "gain_loss": 10665.16,
-  "return_pct": 128.33,
-  "day_value_change": 89.9,
+  "gain_loss": 10681.46,
+  "return_pct": 128.53,
+  "day_value_change": 16.3,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 89.9,
-  "day_gain_loss_pct": 0.48,
+  "day_gain_loss": 16.3,
+  "day_gain_loss_pct": 0.09,
   "holdings_count": 95,
   "sparkline_7d": [
-    18674.51,
     18635.77,
     18659.39,
     18753.05,
     18794.48,
     18885.89,
-    18975.79
+    18975.79,
+    18992.09
   ],
   "sparkline_30d": [
-    17673.7,
     17666.94,
     17618.09,
     17556.97,
@@ -49,19 +48,20 @@
     18753.05,
     18794.48,
     18885.89,
-    18975.79
+    18975.79,
+    18992.09
   ],
   "top_gainer": {
-    "name": "Prismatic Evolutions Surprise Box",
-    "change_pct": 10.17,
-    "latest_price": 63.93,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593466_200w.jpg"
+    "name": "30th Celebration Knock Out Collection",
+    "change_pct": 5.69,
+    "latest_price": 21.93,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704152_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "White Flare Pokemon Center Elite Trainer Box (Exclusive)",
-    "change_pct": 16.65,
-    "latest_price": 272.21,
+    "change_pct": 16.88,
+    "latest_price": 272.41,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630688_200w.jpg"
   },
-  "updated_at": "2026-12-23T00:59:04Z"
+  "updated_at": "2026-12-24T01:06:36Z"
 }
