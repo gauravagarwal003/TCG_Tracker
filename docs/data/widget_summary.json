@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-24",
-  "previous_date": "2026-12-23",
-  "total_value": 19206.23,
+  "latest_date": "2026-12-25",
+  "previous_date": "2026-12-24",
+  "total_value": 19345.12,
   "cost_basis": 8310.63,
-  "gain_loss": 10895.6,
-  "return_pct": 131.1,
-  "day_value_change": 214.14,
+  "gain_loss": 11034.49,
+  "return_pct": 132.78,
+  "day_value_change": 138.89,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 214.14,
-  "day_gain_loss_pct": 1.13,
+  "day_gain_loss": 138.89,
+  "day_gain_loss_pct": 0.72,
   "holdings_count": 95,
   "sparkline_7d": [
-    18659.39,
     18753.05,
     18794.48,
     18885.89,
     18975.79,
     18992.09,
-    19206.23
+    19206.23,
+    19345.12
   ],
   "sparkline_30d": [
-    17618.09,
     17556.97,
     17571.95,
     17651.14,
@@ -49,19 +48,20 @@
     18885.89,
     18975.79,
     18992.09,
-    19206.23
+    19206.23,
+    19345.12
   ],
   "top_gainer": {
-    "name": "Prismatic Evolutions Booster Bundle",
-    "change_pct": 11.27,
-    "latest_price": 89.54,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600518_200w.jpg"
+    "name": "Chaos Rising Elite Trainer Box",
+    "change_pct": 10.43,
+    "latest_price": 72.53,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/684450_200w.jpg"
   },
   "top_weekly_gainer": {
-    "name": "White Flare Pokemon Center Elite Trainer Box (Exclusive)",
-    "change_pct": 16.57,
-    "latest_price": 272.41,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630688_200w.jpg"
+    "name": "Prismatic Evolutions Booster Bundle",
+    "change_pct": 21.76,
+    "latest_price": 95.01,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600518_200w.jpg"
   },
-  "updated_at": "2026-12-25T01:01:22Z"
+  "updated_at": "2026-12-26T00:51:27Z"
 }
