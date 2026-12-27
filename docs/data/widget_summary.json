@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-25",
-  "previous_date": "2026-12-24",
-  "total_value": 19345.12,
+  "latest_date": "2026-12-26",
+  "previous_date": "2026-12-25",
+  "total_value": 19677.85,
   "cost_basis": 8310.63,
-  "gain_loss": 11034.49,
-  "return_pct": 132.78,
-  "day_value_change": 138.89,
+  "gain_loss": 11367.22,
+  "return_pct": 136.78,
+  "day_value_change": 332.73,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": 138.89,
-  "day_gain_loss_pct": 0.72,
+  "day_gain_loss": 332.73,
+  "day_gain_loss_pct": 1.72,
   "holdings_count": 95,
   "sparkline_7d": [
-    18753.05,
     18794.48,
     18885.89,
     18975.79,
     18992.09,
     19206.23,
-    19345.12
+    19345.12,
+    19677.85
   ],
   "sparkline_30d": [
-    17556.97,
     17571.95,
     17651.14,
     17772.8,
@@ -49,19 +48,20 @@
     18975.79,
     18992.09,
     19206.23,
-    19345.12
+    19345.12,
+    19677.85
   ],
   "top_gainer": {
-    "name": "Chaos Rising Elite Trainer Box",
-    "change_pct": 10.43,
-    "latest_price": 72.53,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/684450_200w.jpg"
+    "name": "Prismatic Evolutions Surprise Box",
+    "change_pct": 30.41,
+    "latest_price": 79.38,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593466_200w.jpg"
   },
   "top_weekly_gainer": {
-    "name": "Prismatic Evolutions Booster Bundle",
-    "change_pct": 21.76,
-    "latest_price": 95.01,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600518_200w.jpg"
+    "name": "Prismatic Evolutions Surprise Box",
+    "change_pct": 39.88,
+    "latest_price": 79.38,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593466_200w.jpg"
   },
-  "updated_at": "2026-12-26T00:51:27Z"
+  "updated_at": "2026-12-27T00:18:51Z"
 }
