@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-27",
-  "previous_date": "2026-12-26",
-  "total_value": 19564.64,
+  "latest_date": "2026-12-28",
+  "previous_date": "2026-12-27",
+  "total_value": 19705.22,
   "cost_basis": 8310.63,
-  "gain_loss": 11254.01,
-  "return_pct": 135.42,
-  "day_value_change": -113.21,
+  "gain_loss": 11394.59,
+  "return_pct": 137.11,
+  "day_value_change": 140.58,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": -113.21,
-  "day_gain_loss_pct": -0.58,
+  "day_gain_loss": 140.58,
+  "day_gain_loss_pct": 0.72,
   "holdings_count": 95,
   "sparkline_7d": [
-    18885.89,
     18975.79,
     18992.09,
     19206.23,
     19345.12,
     19677.85,
-    19564.64
+    19564.64,
+    19705.22
   ],
   "sparkline_30d": [
-    17651.14,
     17772.8,
     17780.02,
     17856.48,
@@ -49,19 +48,20 @@
     19206.23,
     19345.12,
     19677.85,
-    19564.64
+    19564.64,
+    19705.22
   ],
   "top_gainer": {
-    "name": "30th Celebration Tech Sticker Collection [Lucario]",
-    "change_pct": 8.05,
-    "latest_price": 29.54,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704146_200w.jpg"
+    "name": "Black Bolt Booster Bundle",
+    "change_pct": 12.51,
+    "latest_price": 103.73,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/630431_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Prismatic Evolutions Surprise Box",
-    "change_pct": 50.24,
-    "latest_price": 85.26,
+    "change_pct": 50.06,
+    "latest_price": 87.08,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593466_200w.jpg"
   },
-  "updated_at": "2026-12-28T00:31:49Z"
+  "updated_at": "2026-12-29T03:27:13Z"
 }
