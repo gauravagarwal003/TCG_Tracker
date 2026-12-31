@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-29",
-  "previous_date": "2026-12-28",
-  "total_value": 19649.72,
+  "latest_date": "2026-12-30",
+  "previous_date": "2026-12-29",
+  "total_value": 19579.33,
   "cost_basis": 8310.63,
-  "gain_loss": 11339.09,
-  "return_pct": 136.44,
-  "day_value_change": -55.5,
+  "gain_loss": 11268.7,
+  "return_pct": 135.59,
+  "day_value_change": -70.39,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": -55.5,
-  "day_gain_loss_pct": -0.28,
+  "day_gain_loss": -70.39,
+  "day_gain_loss_pct": -0.36,
   "holdings_count": 95,
   "sparkline_7d": [
-    18992.09,
     19206.23,
     19345.12,
     19677.85,
     19564.64,
     19705.22,
-    19649.72
+    19649.72,
+    19579.33
   ],
   "sparkline_30d": [
-    17780.02,
     17856.48,
     17855.38,
     17881.48,
@@ -49,19 +48,20 @@
     19677.85,
     19564.64,
     19705.22,
-    19649.72
+    19649.72,
+    19579.33
   ],
   "top_gainer": {
-    "name": "30th Celebration Knock Out Collection",
-    "change_pct": 5.95,
-    "latest_price": 21.72,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704152_200w.jpg"
+    "name": "Costco Ascended Heroes Mini Tins 5-Pack",
+    "change_pct": 7.09,
+    "latest_price": 84.7,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/719650_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Prismatic Evolutions Surprise Box",
-    "change_pct": 33.54,
-    "latest_price": 85.37,
+    "change_pct": 39.39,
+    "latest_price": 85.11,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593466_200w.jpg"
   },
-  "updated_at": "2026-12-30T01:45:25Z"
+  "updated_at": "2026-12-31T01:29:07Z"
 }
