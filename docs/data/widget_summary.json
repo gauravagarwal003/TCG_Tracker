@@ -1,26 +1,25 @@
 {
-  "latest_date": "2026-12-30",
-  "previous_date": "2026-12-29",
-  "total_value": 19579.33,
+  "latest_date": "2026-12-31",
+  "previous_date": "2026-12-30",
+  "total_value": 19458.49,
   "cost_basis": 8310.63,
-  "gain_loss": 11268.7,
-  "return_pct": 135.59,
-  "day_value_change": -70.39,
+  "gain_loss": 11147.86,
+  "return_pct": 134.14,
+  "day_value_change": -120.84,
   "day_cost_basis_change": 0.0,
-  "day_gain_loss": -70.39,
-  "day_gain_loss_pct": -0.36,
+  "day_gain_loss": -120.84,
+  "day_gain_loss_pct": -0.62,
   "holdings_count": 95,
   "sparkline_7d": [
-    19206.23,
     19345.12,
     19677.85,
     19564.64,
     19705.22,
     19649.72,
-    19579.33
+    19579.33,
+    19458.49
   ],
   "sparkline_30d": [
-    17856.48,
     17855.38,
     17881.48,
     17956.48,
@@ -49,19 +48,20 @@
     19564.64,
     19705.22,
     19649.72,
-    19579.33
+    19579.33,
+    19458.49
   ],
   "top_gainer": {
-    "name": "Costco Ascended Heroes Mini Tins 5-Pack",
-    "change_pct": 7.09,
-    "latest_price": 84.7,
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/719650_200w.jpg"
+    "name": "30th Celebration Tech Sticker Collection [Alolan Exeggutor]",
+    "change_pct": 4.91,
+    "latest_price": 28.22,
+    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/704145_200w.jpg"
   },
   "top_weekly_gainer": {
     "name": "Prismatic Evolutions Surprise Box",
-    "change_pct": 39.39,
-    "latest_price": 85.11,
+    "change_pct": 41.38,
+    "latest_price": 84.25,
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/593466_200w.jpg"
   },
-  "updated_at": "2026-12-31T01:29:07Z"
+  "updated_at": "2027-01-01T01:46:35Z"
 }
